@@ -1,0 +1,22 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "api/index.py",
+      "use": "@vercel/python"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "api/index.py"
+    }
+  ],
+  "env": {
+    "DATABASE_URL": "@database-url",
+    "STRIPE_SECRET_KEY": "@stripe-secret-key",
+    "STRIPE_CLIENT_ID": "@stripe-client-id",
+    "STRIPE_WEBHOOK_SECRET": "@stripe-webhook-secret",
+    "CLERK_SECRET_KEY": "@clerk-secret-key"
+  }
+}
